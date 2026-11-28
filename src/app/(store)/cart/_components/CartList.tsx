@@ -1,11 +1,11 @@
-'use client';
-import { useEffect } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
-import { AppDispatch, RootState } from '../../../../redux/reduxStore';
-import { getUserCartAsync } from '../../../../redux/slices/CartSlice';
-import CartItemCard from './CartItemCard';
-import FooterActions from './FooterActions';
-import { FaSpinner } from 'react-icons/fa';
+"use client";
+import { useEffect } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { AppDispatch, RootState } from "../../../../redux/reduxStore";
+import { getUserCartAsync } from "../../../../redux/slices/CartSlice";
+import CartItemCard from "./CartItemCard";
+import FooterActions from "./FooterActions";
+import { FaSpinner } from "react-icons/fa";
 
 export default function CartList({
   fromCheckout = false,
@@ -14,8 +14,8 @@ export default function CartList({
 }) {
   const dispatch = useDispatch<AppDispatch>();
 
-  const { products, isCartLoading, isCartError } = useSelector(
-    (state: RootState) => state.cart
+  const { products, isCartLoading } = useSelector(
+    (state: RootState) => state.cart,
   );
 
   useEffect(() => {
@@ -29,17 +29,12 @@ export default function CartList({
       </div>
     );
   }
-
-  if (isCartError) {
-    dispatch(getUserCartAsync());
-  }
-
   return (
     <>
       <div
-        className={`space-y-4 max-h-[calc(100vh-200px)] overflow-y-auto pr-2 ${fromCheckout && 'max-h-full'}`}
+        className={`space-y-4 max-h-[calc(100vh-200px)] overflow-y-auto pr-2 ${fromCheckout && "max-h-full"}`}
       >
-        {products.map(item => (
+        {products.map((item) => (
           <CartItemCard
             key={item._id}
             id={item._id}
